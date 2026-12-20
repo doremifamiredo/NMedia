@@ -6,6 +6,8 @@ import androidx.lifecycle.MutableLiveData
 import com.google.gson.Gson
 import ru.netology.nmedia.dto.Post
 import com.google.gson.reflect.TypeToken
+import ru.netology.nmedia.dto.Attachment
+import ru.netology.nmedia.dto.AttachmentType
 
 class PostRepositoryFileImpl(
     private val context: Context
@@ -23,7 +25,8 @@ class PostRepositoryFileImpl(
             likes = 24,
             shares = 999,
             views = 2020,
-            likedByMe = false
+            likedByMe = false,
+            attachment = Attachment("sbercard.jpg", "Одновременное наличие видео и изображения", AttachmentType.IMAGE)
         ),
         Post(
             id = 2,
@@ -33,7 +36,8 @@ class PostRepositoryFileImpl(
             likes = 125,
             shares = 18,
             views = 1520,
-            likedByMe = true
+            likedByMe = true,
+            attachment = Attachment("broken_attach.jpg", "Несуществующее имя файла", AttachmentType.IMAGE)
         ),
         Post(
             id = 3,
@@ -42,7 +46,8 @@ class PostRepositoryFileImpl(
             published = "Вчера в 20:45",
             likes = 999,
             shares = 42,
-            views = 9999
+            views = 9999,
+            attachment = Attachment("", "Пустое имя файла", AttachmentType.IMAGE)
         ),
         Post(
             id = 4,
@@ -51,7 +56,8 @@ class PostRepositoryFileImpl(
             published = "Вчера в 18:20",
             likes = 1000,
             shares = 125,
-            views = 15000
+            views = 15000,
+            attachment = Attachment("   ", "Имя файла из пробелов", AttachmentType.IMAGE)
         ),
         Post(
             id = 5,
@@ -118,6 +124,25 @@ class PostRepositoryFileImpl(
             shares = 3,
             views = 245
         ),
+        Post(
+            id = 12,
+            authorId = 3,
+            content = "Запускаю музыкальный подкаст Между нотами! Будем говорить о гармонии, композиторах и о том, почему одни созвучия заставляют нас улыбаться, а другие — грустить. Первый выпуск посвятим, конечно же, терциям! \uD83C\uDF99\uFE0F",
+            published = "Сегодня в 16:20",
+            likes = 420,
+            shares = 24,
+            views = 840,
+            attachment = Attachment("podcast.jpg", "Музыкальный подкаст Между нотами", AttachmentType.IMAGE)
+            ),
+        Post(
+            id = 13,
+            authorId = 5,
+            content = "Получила новую банковскую карту. Теперь осталось накопить на собственный рояль. Судя по ценам, придётся дать ещё примерно тысячу концертов. Зато финансовая устойчивость — моя сильная сторона!",
+            published = "Сегодня в 17:05",
+            likes = 55,
+            shares = 5,
+            views = 555
+        )
     )
     private val data = MutableLiveData(posts)
     private var nextId = 12L

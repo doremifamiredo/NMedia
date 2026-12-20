@@ -4,9 +4,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.ItemPostBinding
 import ru.netology.nmedia.dto.Post
@@ -21,9 +23,20 @@ class PostViewHolder(
 
     fun bind(post: Post) {
         with(binding) {
-            author.text = users.find { it.id == post.authorId }?.name ?: itemView.context.getString(
-                R.string.unknown_author
-            )
+            val user = users.find { it.id == post.authorId }
+            author.text = user?.name
+                ?: itemView.context.getString(R.string.unknown_author)
+            val avatarUrl = user?.avatar.takeIf { !it.isNullOrBlank() }?.let {
+                "http://127.0.0.1:9999/avatars/$it"
+            }
+            Glide.with(avatar)
+                .load(avatarUrl)
+                .fallback(R.drawable.ic_netology_48dp)
+                .timeout(10_000)
+                .placeholder(R.drawable.ic_loading)
+                .error(R.drawable.ic_error)
+                .circleCrop()
+                .into(avatar)
             published.text = post.published
             menu.setOnClickListener {
                 PopupMenu(it.context, it).apply {
@@ -51,6 +64,17 @@ class PostViewHolder(
                 }.show()
             }
             content.text = post.content
+            val attachmentUrl = post.attachment?.url.takeIf { !it.isNullOrBlank() }?.let {
+                "http://127.0.0.1:9999/images/$it"
+            }
+            attachment.isVisible = attachmentUrl != null
+            attachment.contentDescription = post.attachment?.description
+            Glide.with(attachment)
+                .load(attachmentUrl)
+                .timeout(10_000)
+                .placeholder(R.drawable.ic_loading)
+                .error(R.drawable.ic_error)
+                .into(attachment)
             videoContainer.visibility =
                 if (post.video.isNullOrBlank()) View.GONE
                 else View.VISIBLE

@@ -78,21 +78,32 @@
         app:layout_constraintTop_toBottomOf="@id/barrier_header"
         tools:text="@sample/posts.json/data/content" />
 
+    <ImageView
+        android:id="@+id/attachment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:contentDescription="@null"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/content"/>
+
     <FrameLayout
         android:id="@+id/video_container"
         android:layout_width="0dp"
         android:layout_height="180dp"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/content"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/attachment">
 
         <ImageView
             android:id="@+id/video_cover"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
             android:contentDescription="@string/video_preview"
+            android:scaleType="centerCrop"
             android:src="@drawable/video_preview" />
 
         <ImageView
@@ -100,8 +111,8 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_gravity="center"
-            android:src="@drawable/outline_play_24"
-            android:contentDescription="@string/play_video" />
+            android:contentDescription="@string/play_video"
+            android:src="@drawable/outline_play_24" />
 
     </FrameLayout>
 
@@ -109,9 +120,9 @@
         android:id="@+id/barrier_footer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        app:barrierAllowsGoneWidgets="false"
         app:barrierDirection="bottom"
-        app:constraint_referenced_ids="content,video_container"
-        app:barrierAllowsGoneWidgets="false" />
+        app:constraint_referenced_ids="content,video_container,attachment" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/like"
