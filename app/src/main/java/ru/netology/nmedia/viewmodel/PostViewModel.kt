@@ -14,14 +14,14 @@ import java.time.format.DateTimeFormatter
 class PostViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: PostRepository = PostRepositoryFileImpl(application)
     val users = listOf(
-        User(0L, "Ollegro"),
-        User(1L, "Прима"),
-        User(2L, "Секунда"),
+        User(0L, "Ollegro", "sber.jpg"),
+        User(1L, "Прима", "sber.jpg"),
+        User(2L, "Секунда", "broken_secunda.jpg"),
         User(3L, "Терция"),
         User(4L, "Кварта"),
-        User(5L, "Квинта"),
+        User(5L, "Квинта", "tcs.jpg"),
         User(6L, "Секста"),
-        User(7L, "Септима"),
+        User(7L, "Септима", "broken_septima.jpg"),
         User(8L, "Октава"),
     )
     private val _currentUser = MutableLiveData(users.first())
